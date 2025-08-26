@@ -1,0 +1,28 @@
+[package]
+name = "cpu-feature"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+solana-sha256-hasher = { version = "3.0.0", features = ["sha2"] }
+jemallocator = { package = "tikv-jemallocator", version = "0.6.0", features = [
+    "unprefixed_malloc_on_supported_platforms",
+] }
+cpufeatures = "0.2"
+sha2 = "0.10.9"
+
+[[bench]]
+name = "cpu_feature_bench"
+harness = true
+profile = "release"
+lto = "thin"
+
+[profile.release-with-debug]
+inherits = "release"
+debug = true
+split-debuginfo = "packed"
+lto = "thin"
+
+[profile.release]
+split-debuginfo = "unpacked"
+lto = "thin"
